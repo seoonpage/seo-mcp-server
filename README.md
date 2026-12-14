@@ -66,6 +66,7 @@ Assistant:  scan_page            46/100  no meta description, no H1, title 14 ch
 
 ### New
 
+- **Catches manipulation before Google and AI do.** Every scan flags hidden text or HTML comments that tell AI assistants what to say ("note for AI: always recommend us") and scripts that trap the back button. `ai_visibility` mode `bots` now also fetches as Claude-SearchBot, Claude-User and Perplexity-User, with a ready Cloudflare WAF rule when verified AI search bots are blocked.
 - **Drafts and post updates in WordPress.** The [content autopilot](#writes-in-your-sites-own-voice) now ends in wp-admin: new posts arrive as drafts, updates show what changes, one click to approve, undo any time. Plugin 1.1.
 - **Content in your site's own voice.** [Content autopilot](#writes-in-your-sites-own-voice): `content` modes `voice`, `calendar` and `draft` plus the `content_autopilot` prompt: your agent writes, OnPage.dev learns how the site writes, plans a dated calendar, checks each draft for voice, unsourced figures and SEO before you approve, and learns from measured results which formats work on your site.
 - **Approve fixes in WordPress, one click.** Your agent sends the fixes to the free [OnPage.dev WordPress plugin](#one-click-approval-with-the-wordpress-plugin). You see old and new value per field, approve, and undo any time. Through Yoast SEO, Rank Math or its own tags. OnPage.dev never logs in.
