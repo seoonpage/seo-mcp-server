@@ -18,6 +18,7 @@
   <img alt="116 jobs" src="https://img.shields.io/badge/jobs-116-4f46e5">
   <a href="https://github.com/seoonpage/seo-mcp-server/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/seoonpage/seo-mcp-server/actions/workflows/test.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0b0b0f"></a>
+  <a href="https://glama.ai/mcp/servers/seoonpage/seo-mcp-server"><img alt="OnPage.dev SEO MCP server on Glama" src="https://glama.ai/mcp/servers/seoonpage/seo-mcp-server/badges/score.svg"></a>
 </p>
 
 <table align="center">
