@@ -68,6 +68,7 @@ Assistant:  scan_page            46/100  no meta description, no H1, title 14 ch
 
 ### New
 
+- **Helpful, reliable, people-first content.** Every content brief and draft check now holds the agent to Google's people-first standard: answer the reader's real question fully, add what only your site can say, source every claim, show author and date, no padding. `content` mode `draft` flags a missing byline or date and ends with a people-first check before you approve.
 - **Says what it did not check.** `scan_page` and `site_audit` now end with a "What was checked" list: what ran, what did not and why. A check that did not run is never reported as passed.
 - **Site audits catch what crawlers hit.** `site_audit` now checks robots.txt for every page, follows internal links that leave the crawl (broken links, redirect chains) and tests hreflang alternates. Every scan reads the `X-Robots-Tag` header too. On a copy of a public SEO benchmark's 16-problem test shop, scored against its answer key, the audit finds all 16 with no false claims (our own run).
 - **Catches manipulation before Google and AI do.** Every scan flags hidden text or HTML comments that tell AI assistants what to say ("note for AI: always recommend us") and scripts that trap the back button. `ai_visibility` mode `bots` now also fetches as Claude-SearchBot, Claude-User and Perplexity-User, with a ready Cloudflare WAF rule when verified AI search bots are blocked.
@@ -436,7 +437,8 @@ Assistant:  content · voice      5 articles read: sentences ~14 words, paragrap
 
 - **Learns the voice.** Sentence, paragraph and section length, question headings, lists, "you" or "we", title length and sample passages, from 2 to 5 of your best articles. Every content brief then carries it.
 - **Plans the calendar.** Refreshes for queries almost on page 1 and new pages for topics you miss (from `content · topics` or `ai_visibility · gaps`), alternated and dated per week. Keywords already drafted are skipped.
-- **Checks every draft before you see it.** Voice match with concrete tips, figures without a source link, and a full SEO scan of the HTML.
+- **Writes for people, not for rankings.** Briefs and drafts follow Google's helpful, reliable, people-first standard: the reader's real question answered fully, your own data and experience, every claim sourced, author and date shown, no padding or search-first filler.
+- **Checks every draft before you see it.** Voice match with concrete tips, figures without a source link, a missing author or date, a people-first check, and a full SEO scan of the HTML.
 - **Learns what works on your site.** Once a draft is published and logged, `measure · impact` results are tied to its format, length, title and FAQ. Three measurements make a rule, Google updates are left out, and every fifth item tests a format not tried yet.
 - **Keeps the loop going.** The calendar is saved in the site memory, so `site_memory` shows what is due and overdue, and which published posts are ready to measure. Add a Slack or Discord webhook and it reminds you every Monday.
 - **Never publishes on its own.** The `content_autopilot` prompt runs the whole loop and waits for your approval before anything goes live.
