@@ -16,7 +16,7 @@
   <a href="https://onpage.dev/mcp"><img alt="Hosted MCP server" src="https://img.shields.io/badge/MCP-hosted-4f46e5"></a>
   <img alt="Free, no API key" src="https://img.shields.io/badge/price-free%2C%20no%20key-0a7a43">
   <img alt="37 tools" src="https://img.shields.io/badge/tools-37-4f46e5">
-  <img alt="116 jobs" src="https://img.shields.io/badge/jobs-116-4f46e5">
+  <img alt="117 jobs" src="https://img.shields.io/badge/jobs-117-4f46e5">
   <a href="https://github.com/seoonpage/seo-mcp-server/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/seoonpage/seo-mcp-server/actions/workflows/test.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0b0b0f"></a>
   <a href="https://glama.ai/mcp/servers/seoonpage/seo-mcp-server"><img alt="OnPage.dev SEO MCP server on Glama" src="https://glama.ai/mcp/servers/seoonpage/seo-mcp-server/badges/score.svg"></a>
@@ -68,6 +68,7 @@ Assistant:  scan_page            46/100  no meta description, no H1, title 14 ch
 
 ### New
 
+- **Bold words in balance.** New mode `text_quality · emphasis` checks which words a page puts in bold: the key term once or twice, a few short phrases instead of whole sentences or filler such as "click here", and no two pages of the same site bolding the same terms. `content · draft` runs the same check on every draft. Bold helps readers scan and shows search engines which terms a page is about; it is a small signal, so the check keeps it in balance.
 - **Helpful, reliable, people-first content.** Every content brief and draft check now holds the agent to Google's people-first standard: answer the reader's real question fully, add what only your site can say, source every claim, show author and date, no padding. `content` mode `draft` flags a missing byline or date and ends with a people-first check before you approve.
 - **Says what it did not check.** `scan_page` and `site_audit` now end with a "What was checked" list: what ran, what did not and why. A check that did not run is never reported as passed.
 - **Site audits catch what crawlers hit.** `site_audit` now checks robots.txt for every page, follows internal links that leave the crawl (broken links, redirect chains) and tests hreflang alternates. Every scan reads the `X-Robots-Tag` header too. On a copy of a public SEO benchmark's 16-problem test shop, scored against its answer key, the audit finds all 16 with no false claims (our own run).
@@ -370,6 +371,7 @@ Two more jobs where your SEO tool has the data and OnPage.dev makes it a plan:
 - **`check_keyword · cannibalization`**: the page that should rank next to your pages that outrank it, signal by signal (title, URL, meta, H1 to H3, mentions, first 100 words, bold, italics, alt texts, file names, internal keyword anchors), with the plan to fix it.
 - **`plan · split_test`**: 20+ pages of one template split into two groups with equal traffic, a Worker that changes the title or description on one group only (same for visitors and Googlebot), measured with `measure · impact`.
 - **`site_audit · report`**: a finished site audit as a clean report page with your agency name, to send as a link or save as a PDF.
+- **`text_quality · emphasis`**: the words a page puts in bold, checked for balance, the key term and terms another page of the site already bolds.
 - **`text_quality · spelling`**: real spelling and grammar errors in a page's main text (LanguageTool, about 30 languages), brand names and style advice left out.
 - **`sitemap · generate`**: sitemap.xml from an audit with only indexable, self-canonical pages and the reason for every page left out.
 - **Sections and competitors**: `site_audit · continue` shows issues per section; `site_audit · compare` with `competitor_audit_id` compares two sites side by side.
@@ -691,7 +693,7 @@ What makes OnPage.dev different from every other SEO MCP server:
 - **Debugs your GA4.** `tracking · ga4` captures the hits a page really sends to Google in a real browser, before and after accepting cookies and on a return visit: double counting, tracking before consent, a banner that never updates Consent Mode, debug mode left on, Universal Analytics leftovers.
 - **Makes AI read and quote you.** `robots_txt · ai_policy` writes robots.txt rules for 13 AI crawlers, `llms_txt · generate` and `llms_txt · validate` handle llms.txt, `answer_readiness · passages` shows whether a page answers well enough to be quoted, `entity · graph` checks that AI knows who is behind the site.
 - **Maps your topics and wins the snippet.** `content · topics` groups Search Console queries into topics with the page that owns each one, competing pages and gaps; `answer_readiness · format` shows the answer format (paragraph, list or table) that wins the featured snippet.
-- **Matches what ranks.** `content · intent` finds the page type Google rewards for a keyword, `text_quality · readability` compares reading ease with the pages that rank, and `content · brief` turns them into a writing brief.
+- **Matches what ranks.** `content · intent` finds the page type Google rewards for a keyword, `text_quality · readability` compares reading ease with the pages that rank, `text_quality · emphasis` keeps bold words on the right terms and in balance, and `content · brief` turns them into a writing brief.
 - **Share previews that work.** `snippet · social` loads the real share image and checks it against Facebook, LinkedIn and X, also as a free REST API.
 - **Local and linked.** `local · check` checks LocalBusiness markup, NAP consistency, the Google Business Profile link and a page per location; `internal_links · equity` maps internal PageRank and click depth and shows which important pages need more links.
 - **Ready for AI Mode.** `answer_readiness · questions` checks a page against the sub-questions AI search fans out for a topic, and shows the gaps where AI will cite someone else.
@@ -700,7 +702,7 @@ What makes OnPage.dev different from every other SEO MCP server:
 - **Closes the loop after shipping.** `request_recrawl · indexnow` pings Bing and other IndexNow engines, and the agent runs URL Inspection in your Search Console tool for Google.
 - **Reads every language right.** Reading ease uses the formula for the page language: Flesch-Douma for Dutch, Amstad for German, Kandel-Moles for French, Fernández-Huerta for Spanish.
 - **A public scoring method.** Every check, what it costs and what the score leaves out, on [onpage.dev/methodology](https://onpage.dev/methodology). What changed lives on [onpage.dev/changelog](https://onpage.dev/changelog).
-- **Light on context.** 37 tools cover 116 jobs: related jobs share one tool with a `mode`, so the tool list your agent loads in every chat is about 71 KB instead of 155 KB, and it fits clients that cap the number of tools. Old tool names keep working. Connect `https://onpage.dev/mcp?tools=core` for the 8 main tools when your agent already loads many servers.
+- **Light on context.** 37 tools cover 117 jobs: related jobs share one tool with a `mode`, so the tool list your agent loads in every chat is about 71 KB instead of 155 KB, and it fits clients that cap the number of tools. Old tool names keep working. Connect `https://onpage.dev/mcp?tools=core` for the 8 main tools when your agent already loads many servers.
 - **Easy to continue, easy on context.** Every partial result carries `next_call`, the exact tool and arguments to continue, so long jobs get finished. Add `detail: "brief"` to any call for a short summary (about 80% shorter) while the structured result stays complete.
 - **Keeps watching.** `watch · page` catches regressions after launch and alerts by RSS or webhook. [More](#keeps-watching-after-you-ship).
 - **Uses the data you already have.** Search Console, GA4, Ahrefs or Semrush in the same chat? `prioritize_fixes` ranks every fix by traffic impact with their numbers, and `ai_visibility · citations` shows what the pages AI cites do differently. [How it works](#uses-the-seo-data-you-already-have).
@@ -856,7 +858,7 @@ Streamable HTTP transport at `https://onpage.dev/mcp`, no authentication. Suppor
 
 ## What it can do
 
-37 tools that cover 116 jobs. Related jobs share one tool and are picked with `mode`, for example `site_audit` with `start`, `continue`, `import`, `compare` and `report`; leave `mode` out for the first one. Old tool names from before 2.0 keep working. Every result links to the full visual report on [onpage.dev](https://onpage.dev). Issues carry stable codes; the full list is in the `onpage://rules` resource.
+37 tools that cover 117 jobs. Related jobs share one tool and are picked with `mode`, for example `site_audit` with `start`, `continue`, `import`, `compare` and `report`; leave `mode` out for the first one. Old tool names from before 2.0 keep working. Every result links to the full visual report on [onpage.dev](https://onpage.dev). Issues carry stable codes; the full list is in the `onpage://rules` resource.
 
 ### Audit and fix
 
@@ -961,6 +963,7 @@ Streamable HTTP transport at `https://onpage.dev/mcp`, no authentication. Suppor
 | `plan · split_test` | Template pages split by traffic, a Worker for the variant, measured against the control | `12 vs 12 pages` |
 | `site_audit · report` | An audit as a branded report page and PDF | `Link and PDF` |
 | `text_quality · spelling` | Spelling and grammar errors in the main text, with the fix | `4 errors, 3 spelling` |
+| `text_quality · emphasis` | Bold words: the key term, balance, whole sentences or filler in bold, terms shared with other pages | `4 bold phrases, 1.8% of the text` |
 | `sitemap · generate` | A clean sitemap.xml from an audit, every exclusion explained | `212 pages, 9 left out` |
 | `find_opportunities · content_decay` | Pages that peaked and kept losing clicks, as a refresh queue | `9 pages, −1,840 clicks` |
 | `get_fix_pack · alt_texts` | Missing alt texts listed, checked and shipped as HTML, Worker, WordPress or code | `12 alts, 2 decorative` |
