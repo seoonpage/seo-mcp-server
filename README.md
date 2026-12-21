@@ -68,6 +68,7 @@ Assistant:  scan_page            46/100  no meta description, no H1, title 14 ch
 
 ### New
 
+- **Smarter bold-word check.** `text_quality · emphasis` now skips labels: bold titles at the start of a list item or link card, bold inside links, and bare numbers. Only bold in running text counts toward the balance.
 - **Bold words in balance.** New mode `text_quality · emphasis` checks which words a page puts in bold: the key term once or twice, a few short phrases instead of whole sentences or filler such as "click here", and no two pages of the same site bolding the same terms. `content · draft` runs the same check on every draft. Bold helps readers scan and shows search engines which terms a page is about; it is a small signal, so the check keeps it in balance.
 - **Helpful, reliable, people-first content.** Every content brief and draft check now holds the agent to Google's people-first standard: answer the reader's real question fully, add what only your site can say, source every claim, show author and date, no padding. `content` mode `draft` flags a missing byline or date and ends with a people-first check before you approve.
 - **Says what it did not check.** `scan_page` and `site_audit` now end with a "What was checked" list: what ran, what did not and why. A check that did not run is never reported as passed.
