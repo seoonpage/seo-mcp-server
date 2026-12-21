@@ -16,7 +16,7 @@
   <a href="https://onpage.dev/mcp"><img alt="Hosted MCP server" src="https://img.shields.io/badge/MCP-hosted-4f46e5"></a>
   <img alt="Free, no API key" src="https://img.shields.io/badge/price-free%2C%20no%20key-0a7a43">
   <img alt="37 tools" src="https://img.shields.io/badge/tools-37-4f46e5">
-  <img alt="117 jobs" src="https://img.shields.io/badge/jobs-117-4f46e5">
+  <img alt="119 jobs" src="https://img.shields.io/badge/jobs-119-4f46e5">
   <a href="https://github.com/seoonpage/seo-mcp-server/actions/workflows/test.yml"><img alt="Tests" src="https://github.com/seoonpage/seo-mcp-server/actions/workflows/test.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0b0b0f"></a>
   <a href="https://glama.ai/mcp/servers/seoonpage/seo-mcp-server"><img alt="OnPage.dev SEO MCP server on Glama" src="https://glama.ai/mcp/servers/seoonpage/seo-mcp-server/badges/score.svg"></a>
@@ -68,6 +68,7 @@ Assistant:  scan_page            46/100  no meta description, no H1, title 14 ch
 
 ### New
 
+- **The expansion layer.** The three pillars get you into search; the [expansion layer](#the-expansion-layer-be-the-answer-wherever-the-question-is-asked) keeps you there. Video checks in every scan, Wikidata and profile links in `entity · graph`, the threads and videos that rank in `content · intent`, a "Where else does this live?" plan in every brief, questions tagged by conversation stage, `measure · thread_share` for AI follow-ups, and `schema · category_page` for shop categories.
 - **Smarter bold-word check.** `text_quality · emphasis` now skips labels: bold titles at the start of a list item or link card, bold inside links, and bare numbers. Only bold in running text counts toward the balance.
 - **Bold words in balance.** New mode `text_quality · emphasis` checks which words a page puts in bold: the key term once or twice, a few short phrases instead of whole sentences or filler such as "click here", and no two pages of the same site bolding the same terms. `content · draft` runs the same check on every draft. Bold helps readers scan and shows search engines which terms a page is about; it is a small signal, so the check keeps it in balance.
 - **Helpful, reliable, people-first content.** Every content brief and draft check now holds the agent to Google's people-first standard: answer the reader's real question fully, add what only your site can say, source every claim, show author and date, no padding. `content` mode `draft` flags a missing byline or date and ends with a people-first check before you approve.
@@ -79,6 +80,37 @@ Assistant:  scan_page            46/100  no meta description, no H1, title 14 ch
 - **Approve fixes in WordPress, one click.** Your agent sends the fixes to the free [OnPage.dev WordPress plugin](#one-click-approval-with-the-wordpress-plugin). You see old and new value per field, approve, and undo any time. Through Yoast SEO, Rank Math or its own tags. OnPage.dev never logs in.
 - **Ask about your traffic, no CSV exports.** [Finds the day traffic broke](#spikes-drops-and-the-google-update-behind-them) and the Google update that ran then, from Google's own status dashboard. Plus lost and split queries, the questions AI answers, and Google against Bing, from the Search Console, GA4 and Bing rows your assistant already reads.
 - **Checks every deploy preview.** [Holds a Vercel, Netlify or Cloudflare preview against production](#github-action-preview-check) before you merge: lost titles and canonicals, noindex, broken pages. In chat or as a GitHub Action that comments on the pull request.
+
+## The expansion layer: be the answer, wherever the question is asked
+
+Technical, content and authority still get a site into search. But people now search in AI answers, on YouTube, in Reddit threads and in long conversations that go three or four questions deep. The expansion layer is everything that helps people and AI find, understand and cite a brand beyond its own pages. OnPage.dev checks it in two directions.
+
+**Wide: more places**
+
+| Where | Tool | What it checks |
+|---|---|---|
+| AI answers | `ai_visibility`, `answer_readiness` | AI crawler access, answer-first sections, the sites AI already cites for your topics |
+| Video | every `scan_page` | Embedded videos without VideoObject markup, without key moments (Clip or SeekToAction) or without a transcript on the page |
+| Forums | `content · intent` | The Reddit and forum threads and the videos that rank next to you, with how to take part |
+| Entities | `entity · graph` | Organization profiles in sameAs, including Wikidata, Wikipedia, YouTube and LinkedIn |
+| Repurposing | `content · brief` | "Where else does this live?": the one or two channels that fit what ranks, planned before the article is written |
+
+**Deep: the whole conversation**
+
+| Stage | Tool | What it checks |
+|---|---|---|
+| Follow-ups, comparisons, decisions, return visits | `answer_readiness · questions` | Every sub-question tagged by stage, coverage per stage, and the stages with no questions at all |
+| Thread share | `measure · thread_share` | Run your top prompts with 3 or 4 follow-ups and log who is named: your share per step, where you drop out and who stays instead |
+| Shopping decisions | `schema · category_page` | A category page against the long shopping query it targets: matching products, assortment depth, buying criteria from Search Console, decision content, breadcrumbs, crawlable pagination and filters |
+
+```
+You:        Do we stay in the answer when people ask follow-ups about CRMs for small teams?
+
+Assistant:  measure · thread_share   named in 60% of answers; step 1 80%, step 3 20%
+                                     drops out at "is it worth the price?" (Pipedrive stays)
+            answer_readiness         decision stage: 0 of 3 questions answered on /pricing
+            Next:                    add price and downside answers to /pricing, then run the prompts again next month
+```
 
 ## They bring the data. OnPage.dev closes the loop.
 
@@ -654,6 +686,7 @@ The work around the fixes, done by your agent with the tools you already connect
 | Visits from AI assistants | `measure · ai_referrals` | ChatGPT, Perplexity, Gemini, Copilot and Claude visits from GA4, per landing page, and how they convert |
 | Brand versus non-brand | `measure · brand_split` | Whether growth comes from SEO or from people searching your name |
 | Share of voice | `measure · share_of_voice` | Your share of the clicks against competitors from Ahrefs or Semrush rank rows, and the keywords where they take them |
+| `measure · thread_share` | Whether your brand stays named through AI follow-up questions: share per step, drop-outs and who stays instead | `step 1 60%, step 3 20%` |
 | `find_opportunities · prune` | One decision per page from a year of clicks, impressions, conversions, backlinks and internal links: keep, refresh, merge with a 301, noindex or remove with a 410. Pages with value are never removed | `38 merges, 112 removals` |
 | `find_opportunities · discover` | Article templates checked for Google Discover and News (large image previews, a 1200 px image, date, Article markup, a clear title), with your Discover or News rows; `search_type` on content decay and traffic drops reads Discover, News, Image and Video rows | `4 of 6, image too small` |
 | `local · reviews` | A short, personal reply for every Google review without one, unhappy customers first, with the themes people praise and complain about. Posted through the user's Business Profile connector after approval | `12 replies, 3 urgent` |
@@ -699,11 +732,11 @@ What makes OnPage.dev different from every other SEO MCP server:
 - **Local and linked.** `local · check` checks LocalBusiness markup, NAP consistency, the Google Business Profile link and a page per location; `internal_links · equity` maps internal PageRank and click depth and shows which important pages need more links.
 - **Ready for AI Mode.** `answer_readiness · questions` checks a page against the sub-questions AI search fans out for a topic, and shows the gaps where AI will cite someone else.
 - **Accessibility for the EAA.** `accessibility · wcag` maps every check to WCAG 2.1 AA, the standard behind the European Accessibility Act.
-- **Ecommerce and consent.** `schema · product_page` checks Product markup for merchant listings; `tracking · consent` checks the cookie banner and Consent Mode v2.
+- **Ecommerce and consent.** `schema · product_page` checks Product markup for merchant listings; `schema · category_page` checks category pages against long shopping queries; `tracking · consent` checks the cookie banner and Consent Mode v2.
 - **Closes the loop after shipping.** `request_recrawl · indexnow` pings Bing and other IndexNow engines, and the agent runs URL Inspection in your Search Console tool for Google.
 - **Reads every language right.** Reading ease uses the formula for the page language: Flesch-Douma for Dutch, Amstad for German, Kandel-Moles for French, Fernández-Huerta for Spanish.
 - **A public scoring method.** Every check, what it costs and what the score leaves out, on [onpage.dev/methodology](https://onpage.dev/methodology). What changed lives on [onpage.dev/changelog](https://onpage.dev/changelog).
-- **Light on context.** 37 tools cover 117 jobs: related jobs share one tool with a `mode`, so the tool list your agent loads in every chat is about 71 KB instead of 155 KB, and it fits clients that cap the number of tools. Old tool names keep working. Connect `https://onpage.dev/mcp?tools=core` for the 8 main tools when your agent already loads many servers.
+- **Light on context.** 37 tools cover 119 jobs: related jobs share one tool with a `mode`, so the tool list your agent loads in every chat is about 71 KB instead of 155 KB, and it fits clients that cap the number of tools. Old tool names keep working. Connect `https://onpage.dev/mcp?tools=core` for the 8 main tools when your agent already loads many servers.
 - **Easy to continue, easy on context.** Every partial result carries `next_call`, the exact tool and arguments to continue, so long jobs get finished. Add `detail: "brief"` to any call for a short summary (about 80% shorter) while the structured result stays complete.
 - **Keeps watching.** `watch · page` catches regressions after launch and alerts by RSS or webhook. [More](#keeps-watching-after-you-ship).
 - **Uses the data you already have.** Search Console, GA4, Ahrefs or Semrush in the same chat? `prioritize_fixes` ranks every fix by traffic impact with their numbers, and `ai_visibility · citations` shows what the pages AI cites do differently. [How it works](#uses-the-seo-data-you-already-have).
@@ -859,7 +892,7 @@ Streamable HTTP transport at `https://onpage.dev/mcp`, no authentication. Suppor
 
 ## What it can do
 
-37 tools that cover 117 jobs. Related jobs share one tool and are picked with `mode`, for example `site_audit` with `start`, `continue`, `import`, `compare` and `report`; leave `mode` out for the first one. Old tool names from before 2.0 keep working. Every result links to the full visual report on [onpage.dev](https://onpage.dev). Issues carry stable codes; the full list is in the `onpage://rules` resource.
+37 tools that cover 119 jobs. Related jobs share one tool and are picked with `mode`, for example `site_audit` with `start`, `continue`, `import`, `compare` and `report`; leave `mode` out for the first one. Old tool names from before 2.0 keep working. Every result links to the full visual report on [onpage.dev](https://onpage.dev). Issues carry stable codes; the full list is in the `onpage://rules` resource.
 
 ### Audit and fix
 
@@ -873,6 +906,7 @@ Streamable HTTP transport at `https://onpage.dev/mcp`, no authentication. Suppor
 | `schema · generate` | Article, Product, FAQ, Organization, breadcrumb, VideoObject, Event, Recipe, JobPosting, SoftwareApplication, ProfilePage or Course JSON-LD, validated against Google's rich result rules. Values it cannot read are marked TODO, never invented | `Product: eligible` |
 | `accessibility · wcag` | WCAG 2.1 AA report for the European Accessibility Act: every automated check mapped to its success criterion, contrast and reflow from the real-browser check, and what to test by hand | `9 of 11 criteria pass` |
 | `schema · product_page` | Ecommerce product page: Product and Offer markup, price, stock, identifiers, shipping and return policy for merchant listings, variants, out-of-stock handling and filter URLs | `2 errors, 3 warnings` |
+| `schema · category_page` | Ecommerce category page against its shopping query: products that match, assortment depth, title and H1, buying questions, buying-guide link, breadcrumbs, CollectionPage, crawlable pagination and filters; Search Console rows become buying criteria and page types | `23% match "stability"` |
 | `tracking · consent` | Cookie banner and Google Consent Mode v2: which consent platform runs, whether the default comes before the Google tags, ad_user_data and ad_personalization | `Consent Mode v2: missing signals` |
 | `tracking · ga4` | GA4 debugger in a real browser: installed measurement IDs and GTM containers, then the hits sent on a first visit, after accepting cookies and on a return visit. Finds page_view firing twice, hits before consent, Consent Mode that never updates, debug mode on and Universal Analytics leftovers | `G-XXXX sends 2 page_views` |
 | `web_vitals · now` | Core Web Vitals from real Chrome users (CrUX): LCP, INP, CLS, FCP and TTFB on phone and desktop, rated good, needs improvement or poor, with what to fix | `Phone fails: LCP 3.1 s` |
