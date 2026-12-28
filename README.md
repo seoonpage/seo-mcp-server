@@ -1,15 +1,27 @@
-<p align="center">
-  <a href="https://onpage.dev/mcp"><img src="assets/onpage-dev-banner.png" alt="OnPage.dev: free SEO and AI-visibility checks for AI assistants" width="720"></a>
-</p>
-
 <h1 align="center">SEO MCP server by OnPage.dev, free</h1>
 
+<h3 align="center">Your site doesn't show up in Google or ChatGPT?<br>Ask your AI assistant why, and let it fix the problem.</h3>
+
 <p align="center">
-  <b>The SEO scanner your AI assistant uses to fix your site itself.</b><br>
-  Scan, fix, check before deploy, confirm after. For Google and for AI search.<br>
-  <b>Remembers every site across chats, projects and clients.</b><br>
-  Approve fixes in WordPress with one click. Explains traffic drops, with the Google update behind them.<br>
-  <b>16 of 16 planted problems found, no false claims, in 18 seconds</b> (our run of a <a href="https://github.com/zhuyansen/agent-skills-hub/tree/main/ops/seo-runs">public SEO test</a>, scored against its answer key).
+  OnPage.dev plugs into Claude, ChatGPT, Cursor and VS Code.<br>
+  It finds what is wrong with your site, writes the fix and checks that it worked.<br>
+  <b>Free. No account, no API key.</b> &nbsp;<a href="#install-in-one-minute"><b>Install in one minute</b></a>
+</p>
+
+| Your problem | Just ask | What you get |
+| :-- | :-- | :-- |
+| **My page doesn't rank** | "Fix the SEO on our pricing page" | The errors, the fixes, and a new score after you publish |
+| **ChatGPT never mentions us** | "Can AI search read our site?" | Which AI crawlers are blocked, and what to change so you can be quoted |
+| **Our traffic dropped** | "Why did our traffic drop?" | The day it started and the Google update that ran then, from your Search Console data |
+| **Nobody fixes the SEO report** | "Send the fixes to WordPress" | Old and new text side by side. Approve with one click, undo any time |
+
+<p align="center">
+  <b>Tested: 16 of 16 planted problems found, no false claims, in 18 seconds</b><br>
+  <sub>Our own run of a <a href="https://github.com/zhuyansen/agent-skills-hub/tree/main/ops/seo-runs">public SEO test</a>, scored against its answer key. It also remembers every site across chats, projects and clients.</sub>
+</p>
+
+<p align="center">
+  <a href="https://onpage.dev/mcp"><img src="assets/onpage-dev-banner.png" alt="OnPage.dev: free SEO and AI-visibility checks for AI assistants" width="720"></a>
 </p>
 
 <p align="center">
