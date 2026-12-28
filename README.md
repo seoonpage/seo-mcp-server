@@ -8,6 +8,10 @@
   <b>Free. No account, no API key.</b> &nbsp;<a href="#install-in-one-minute"><b>Install in one minute</b></a>
 </p>
 
+<p align="center">
+  <a href="https://onpage.dev/mcp"><img src="assets/seo-mcp-server-demo.gif" alt="SEO MCP server demo with a sample conversation: add one URL, ask why traffic dropped, approve a new title in WordPress and see every fix it remembers" width="480"></a>
+</p>
+
 | Your problem | Just ask | What you get |
 | :-- | :-- | :-- |
 | **My page doesn't rank** | "Fix the SEO on our pricing page" | The errors, the fixes, and a new score after you publish |
